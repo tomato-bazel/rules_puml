@@ -1,3 +1,4 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("@rules_puml//puml:defs.bzl", "puml_diagram", "puml_library")
 
 # Single-source example: one architecture diagram, one .puml file.
@@ -61,4 +62,21 @@ puml_diagram(
         ":closer_lib",
     ],
     output_format = "svg",
+)
+
+sh_test(
+    name = "architecture_products_test",
+    srcs = ["architecture_products_test.sh"],
+    args = [
+        "$(location :architecture_svg)",
+        "$(location :architecture_png)",
+        "$(location :architecture_pdf)",
+        "$(location :architecture_composed)",
+    ],
+    data = [
+        ":architecture_svg",
+        ":architecture_png",
+        ":architecture_pdf",
+        ":architecture_composed",
+    ],
 )

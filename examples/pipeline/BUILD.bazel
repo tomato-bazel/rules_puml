@@ -1,5 +1,5 @@
-load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("@rules_puml//puml:defs.bzl", "puml_diagram", "puml_library")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 
 # Single-source example: one architecture diagram, one .puml file.
 puml_diagram(
@@ -74,9 +74,9 @@ sh_test(
         "$(location :architecture_composed)",
     ],
     data = [
-        ":architecture_svg",
-        ":architecture_png",
-        ":architecture_pdf",
         ":architecture_composed",
+        ":architecture_pdf",
+        ":architecture_png",
+        ":architecture_svg",
     ],
 )

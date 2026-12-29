@@ -73,6 +73,7 @@ def _puml_diagram_render_impl(ctx):
     in_stem = src.basename.rsplit(".", 1)[0]
     fmt_flag = _PUML_FLAG[ctx.attr.output_format]
     fmt_ext = ctx.attr.output_format
+
     # Render into a per-action scratch dir alongside the declared
     # output, then rename the produced `<stem>.<ext>` to the declared
     # path. PlantUML's `-o` resolves the dir relative to the SOURCE
